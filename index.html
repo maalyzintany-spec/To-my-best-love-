@@ -1,0 +1,209 @@
+# To-my-best-love-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen Diva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Lora:wght@600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --burgundy: #630310; /* برغندي ملكي */
+            --gold: #C5A059;    /* ذهبي مطفي */
+            --cream: #F5F5DC;   /* كريمي ناعم */
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background-color: var(--burgundy);
+            color: var(--cream);
+            font-family: 'Lora', serif; /* خط إنجليزي واضح جداً */
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* خلفية البجعة المتحركة */
+        .swan-bg {
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 80px;
+            opacity: 0.2;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, -20px); }
+        }
+
+        .screen {
+            display: none;
+            width: 85%;
+            max-width: 700px;
+            animation: fadeIn 1.2s ease-in-out;
+            z-index: 10;
+        }
+
+        .active { display: block; }
+
+        h1 { font-family: 'Cinzel', serif; letter-spacing: 2px; color: var(--gold); }
+
+        /* الأزرار */
+        .btn-luxury {
+            background-color: var(--cream);
+            color: var(--burgundy);
+            border: 2px solid var(--gold);
+            padding: 15px 45px;
+            font-size: 1.3rem;
+            font-family: 'Cinzel', serif;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.4s;
+            margin-top: 20px;
+        }
+
+        .btn-luxury:hover {
+            background-color: var(--gold);
+            color: white;
+            letter-spacing: 3px;
+        }
+
+        /* العد التنازلي */
+        #countdown-text { font-size: 10rem; font-family: 'Cinzel'; color: var(--gold); }
+
+        /* الكيكة والشمعة */
+        .cake-box { position: relative; display: inline-block; cursor: pointer; }
+        .candle { font-size: 50px; position: absolute; top: -30px; left: 42%; transition: 0.5s; }
+        .candle.off { opacity: 0.2; filter: grayscale(1); }
+        .cake { font-size: 120px; }
+
+        /* الرسالة النهائية */
+        .luxury-card {
+            background: rgba(245, 245, 220, 0.05);
+            border: 1px solid var(--gold);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        .main-msg { font-size: 1.5rem; line-height: 1.8; margin-bottom: 25px; }
+
+        .arabic-text {
+            font-family: 'Amiri', serif; /* تأكدي من دعم المتصفح للخط العربي */
+            font-size: 2.2rem;
+            color: var(--gold);
+            display: block;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .date-footer { font-family: 'Cinzel'; color: var(--gold); border-top: 1px solid var(--gold); padding-top: 10px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <div class="swan-bg">🦢</div>
+
+    <div id="screen1" class="screen active">
+        <img src="https://img.icons8.com/bubbles/200/hello-kitty.png" width="180">
+        <h1>Are you ready, My Diva?</h1>
+        <button class="btn-luxury" onclick="startCountdown()">YES, I AM</button>
+    </div>
+
+    <div id="screen2" class="screen">
+        <div id="countdown-text">10</div>
+    </div>
+
+    <div id="screen3" class="screen">
+        <h1 style="color: var(--cream);">HAPPY BIRTHDAY MY DIVA</h1>
+        <div class="cake-box" onclick="blowCandle()">
+            <div id="candle" class="candle">🔥</div>
+            <div class="cake">🎂</div>
+        </div>
+        <p style="font-size: 1.5rem; color: var(--gold);">Make a wish & Click the candle to blow it!</p>
+        <h2 style="font-size: 3rem;">20</h2>
+    </div>
+
+    <div id="screen4" class="screen">
+        <h1 style="font-size: 4rem;">HAPPY BIRTHDAY<br>MY BESTIE</h1>
+    </div>
+
+    <div id="screen5" class="screen">
+        <h1 style="font-size: 5rem; font-family: 'Great Vibes';">I love you</h1>
+    </div>
+
+    <div id="screen6" class="screen">
+        <div class="luxury-card">
+            <div style="font-size: 40px; color: var(--gold);">🦢</div>
+            <div class="main-msg">
+                My dearest best friend, you are the epitome of elegance and grace. 
+                Our bond is a luxury I treasure every single day. 
+                I promise to walk this life by your side, through every high and low, 
+                until the very end of time. You are more than a friend; you are my sister.
+            </div>
+            
+            <span class="arabic-text">✨ عام في طاعة الله حبيبتي ✨</span>
+            
+            <div class="date-footer">
+                MAY GIRL<br>
+                04 / 05 / 2006
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function startCountdown() {
+            showScreen('screen2');
+            let count = 10;
+            let timer = setInterval(() => {
+                count--;
+                document.getElementById('countdown-text').innerText = count;
+                if(count === 0) {
+                    clearInterval(timer);
+                    showScreen('screen3');
+                }
+            }, 1000);
+        }
+
+        function blowCandle() {
+            document.getElementById('candle').innerHTML = "💨";
+            setTimeout(() => {
+                document.getElementById('candle').classList.add('off');
+                // تأثير فرح (قصاصات ذهبية)
+                confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#C5A059', '#F5F5DC', '#630310']
+                });
+            }, 300);
+
+            setTimeout(() => {
+                showScreen('screen4');
+                setTimeout(() => {
+                    showScreen('screen5');
+                    setTimeout(() => {
+                        showScreen('screen6');
+                    }, 2500);
+                }, 2000);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
